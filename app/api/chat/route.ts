@@ -1,6 +1,8 @@
 import { chatApp } from "@/function/graph";
 import { logLastTurn } from "@/function/debug";
 
+import { chatSupportApp } from "@/supportGraph";
+
 type HistoryMessage = { role: "user" | "chat"; text: string };
 
 export async function POST(req: Request) {
@@ -17,9 +19,9 @@ export async function POST(req: Request) {
 
     try {
         const config = { configurable: { thread_id: threadId }, context: { orgId } };
-        const result = await chatApp.invoke({ messages: [{ role: "user", content: message }] }, config);
+        const result = await chatSupportApp.invoke({ messages: [{ role: "user", content: message }] }, config);
 
-        if (process.env.NODE_ENV !== "production") await logLastTurn(chatApp, config);
+        if (process.env.NODE_ENV !== "production") await logLastTurn(chatSupportApp, config);
 
         return Response.json({ answer: result.response });
     } catch (err) {

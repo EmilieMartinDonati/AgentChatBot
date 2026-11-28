@@ -318,9 +318,8 @@ const checkPolicy: GraphNode<typeof chatStateSchema, z.infer<typeof chatContextS
     },
     goto: nextStep
   })
-
-
 }
+
 const proposeChange: GraphNode<typeof chatStateSchema> = (state) => {
   const order = state.orderFlow?.order;
   const requestedDate = state.orderFlow?.orderRequest.requestedDate;
